@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>3D 인형뽑기 — Google AI Studio(Gemini)로 만든 크레인 게임 · 로컬 리더보드</title>
+<meta name="description" content="Three.js 3D 인형뽑기(크레인 게임). Gemini가 테마에 맞는 인형 기계(경품 10종·희귀도·난이도·진행자 대사)를 만들고, 코인을 다 쓰면 플레이를 분석해 칭호와 팁을 줍니다. 로컬 리더보드, 무료, 설치 없음, 한국어/영어.">
+<meta name="keywords" content="인형뽑기, 크레인 게임, 3D 인형뽑기, Three.js 게임, 웹 게임, Google AI Studio, Gemini API, gemini-4-neon, AI 게임, Claw Game">
+<link rel="canonical" href="https://djai32521.github.io/Claw_Game_3D/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D 인형뽑기 — AI가 채워 주는 크레인 게임">
+<meta property="og:description" content="Three.js 3D 크레인 게임 + Gemini가 만드는 경품 기계·진행자 대사·플레이 분석. 로컬 리더보드, 무료.">
+<meta property="og:url" content="https://djai32521.github.io/Claw_Game_3D/">
+<meta property="og:image" content="https://djai32521.github.io/Claw_Game_3D/og.png">
+<meta name="theme-color" content="#db2777">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧸</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"3D 인형뽑기 (Claw Game 3D)","url":"https://djai32521.github.io/Claw_Game_3D/","applicationCategory":"GameApplication","genre":"Arcade","gamePlatform":"Web browser","operatingSystem":"Web","inLanguage":["ko","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"Three.js로 만든 3D 크레인 게임. Google AI Studio의 Gemini API로 경품 기계 생성과 플레이 분석을 제공합니다."}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🧸</span><div><b data-i18n="appName">3D 인형뽑기</b><small data-i18n="tagline"></small></div></div>
+  <div class="tools">
+    <button id="muteBtn" class="ghost icon" aria-label="sound">🔊</button>
+    <button id="langBtn" class="ghost" aria-label="language">EN</button>
+    <button id="keyBtn" class="ghost" data-i18n="apiKey">API 키</button>
+  </div>
+</header>
+<div id="demoBar" class="demobar" hidden data-i18n="demoMode"></div>
+
+<main class="layout">
+  <section class="stage">
+    <div id="game" class="game">
+      <div class="hud">
+        <div class="hbox coin"><span data-i18n="credits">코인</span><b id="hCredits">10</b></div>
+        <div class="hbox"><span data-i18n="score">점수</span><b id="hScore">0</b></div>
+        <div class="hbox"><span data-i18n="caught">뽑은 인형</span><b id="hWon">0</b></div>
+        <div class="hbox timer" id="timerBox"><span data-i18n="timeLeft">남은 시간</span><b id="hTime">15</b></div>
+      </div>
+      <div class="viewtag" id="viewTag"></div>
+      <div id="host" class="host"><div class="av">🎤</div><div><span id="hostName"></span><p id="hostLine"></p></div></div>
+      <div id="banner" class="banner"></div>
+      <div id="overBox" class="overlay" hidden>
+        <span class="pill" data-i18n="gameOver">게임 종료</span>
+        <h2 id="overTitle"></h2>
+        <div id="overWon" class="wonrow"></div>
+        <div class="row center"><input id="nameIn" maxlength="10" autocomplete="off"><button id="saveScore" class="primary" data-i18n="saveScore">기록 저장</button></div>
+        <div class="row center"><button id="againBtn" class="ghost light" data-i18n="again">새 게임</button></div>
+      </div>
+      <div class="touch" id="touch">
+        <div class="pad"><button data-k="up" class="u" aria-label="up">▲</button><button data-k="left" class="l" aria-label="left">◀</button><button data-k="right" class="r" aria-label="right">▶</button><button data-k="down" class="d" aria-label="down">▼</button></div>
+        <button id="tView" class="tv" aria-label="view">👁</button>
+        <button id="tAct" class="act" aria-label="drop">⬇</button>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="row">
+        <button id="actBtn" class="primary big" data-i18n="insert">코인 넣기</button>
+        <button id="viewBtn" class="ghost" data-i18n="sideView">옆에서 보기</button>
+        <button id="newBtn" class="ghost" data-i18n="again">새 게임</button>
+      </div>
+      <small class="muted" data-i18n="controls"></small>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <h3 data-i18n="machineGen">AI 인형 기계</h3>
+      <p class="muted small" data-i18n="machineHelp"></p>
+      <textarea id="themeIn" rows="2"></textarea>
+      <div class="row end"><button id="defaultBtn" class="ghost sm" data-i18n="defaultMachine">기본 기계</button><button id="genBtn" class="primary sm" data-i18n="generate">기계 만들기</button></div>
+      <div id="genOut" class="muted small"></div>
+      <ul id="prizeList" class="prizes"></ul>
+    </section>
+    <section class="card">
+      <div class="head"><h3 data-i18n="recap">AI 플레이 분석</h3><button id="recapBtn" class="ghost sm" data-i18n="rerecap" hidden></button></div>
+      <div id="recap" class="recap muted" data-i18n="recapEmpty"></div>
+    </section>
+    <section class="card">
+      <h3 data-i18n="board">리더보드 (이 브라우저)</h3>
+      <ol id="board" class="board"></ol>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <span data-i18n="foot"></span>
+  <a href="https://github.com/djai32521/Claw_Game_3D" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<dialog id="keyDlg">
+  <form method="dialog">
+    <h3 data-i18n="keyTitle">Gemini API 키 설정</h3>
+    <p class="muted" data-i18n="keyHelp"></p>
+    <label>API Key<input id="keyIn" type="password" placeholder="AIza..." autocomplete="off"></label>
+    <label><span data-i18n="model">모델</span>
+      <select id="modelSel">
+        <option value="gemini-4-neon">gemini-4-neon — 기본 · 빠름</option>
+        <option value="gemini-4-carbon">gemini-4-carbon — 최고 성능</option>
+        <option value="gemini-helium">gemini-helium — 가벼움</option>
+        <option value="custom">직접 입력…</option>
+      </select>
+      <input id="modelIn" placeholder="gemini-..." hidden>
+    </label>
+    <div class="row end"><button value="cancel" class="ghost" data-i18n="cancel">취소</button><button id="keySave" value="ok" class="primary" data-i18n="save">저장</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

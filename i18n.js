@@ -1,0 +1,45 @@
+// 한국어(기본) / English
+window.I18N = {
+  ko: {
+    appName: "3D 인형뽑기", tagline: "Google AI Studio · Gemini가 경품을 채워 주는 크레인 게임", apiKey: "API 키",
+    credits: "코인", score: "점수", caught: "뽑은 인형", timeLeft: "남은 시간",
+    insert: "코인 넣기", dropBtn: "집게 내리기!", waiting: "집게 이동 중…", sideView: "옆에서 보기", frontView: "앞에서 보기", again: "새 게임",
+    viewFront: "앞 시점", viewSide: "옆 시점",
+    controls: "Space/Enter 코인·집게 내리기 · 방향키/WASD 이동 · C 시점 전환 · 15초가 지나면 자동으로 내려가요",
+    machineGen: "AI 인형 기계", machineHelp: "테마를 적으면 Gemini가 기계 이름·진행자·경품 10종(종류·색·희귀도·난이도·한마디)을 JSON으로 만들어 기계를 채웁니다. 난이도는 실제 집게 성공률에 반영돼요.",
+    themePh: "예: 겨울 바닷가 마을의 작은 문구점", generate: "기계 만들기", generating: "Gemini가 인형을 채우는 중…", defaultMachine: "기본 기계",
+    recap: "AI 플레이 분석", recapEmpty: "코인 10개를 다 쓰면 Gemini 진행자가 칭호·총평·MVP 인형·다음 판 팁을 알려 줍니다.", analyzing: "진행자가 플레이를 돌려 보는 중…", rerecap: "다시 분석",
+    board: "리더보드 (이 브라우저)", boardEmpty: "아직 기록이 없어요. 첫 기록의 주인공이 되어 보세요!",
+    gameOver: "게임 종료", saveScore: "기록 저장", namePh: "이름(10자)", savedScore: "리더보드에 저장했어요!",
+    rarity: { common: "일반", rare: "레어", legendary: "전설" }, pts: "점", diff: "난이도",
+    get: "GET!", miss: "아깝다!", slip: "미끄러졌다!", lastCoin: "마지막 코인!", noCoin: "코인을 다 썼어요",
+    foot: "API 키와 기록은 이 브라우저(localStorage)에만 저장되며 Google Gemini API 외 어디에도 전송되지 않습니다.",
+    keyTitle: "Gemini API 키 설정", keyHelp: "Google AI Studio(aistudio.google.com) → Get API key에서 무료로 발급받을 수 있습니다. 키가 없어도 기본 기계로 바로 플레이할 수 있어요.",
+    model: "모델", cancel: "취소", save: "저장", saved: "저장되었습니다",
+    needKey: "먼저 Gemini API 키를 설정하세요 (?demo 로 키 없이 체험 가능)", fail: "실패",
+    demoTag: "데모", aiTag: "AI", demoGen: "데모: 미리 생성된 AI 기계를 불러왔습니다", genDone: "새 기계가 준비됐어요!",
+    demoMode: "데모 모드 — API 키 없이 미리 생성된 AI 결과로 체험 중",
+    lang: "Korean"
+  },
+  en: {
+    appName: "Claw Game 3D", tagline: "A crane game whose prizes are stocked by Google AI Studio · Gemini", apiKey: "API Key",
+    credits: "Coins", score: "Score", caught: "Caught", timeLeft: "Time",
+    insert: "Insert coin", dropBtn: "Drop the claw!", waiting: "Claw moving…", sideView: "Side view", frontView: "Front view", again: "New game",
+    viewFront: "Front view", viewSide: "Side view",
+    controls: "Space/Enter coin · drop · Arrows/WASD move · C switch view · auto-drops after 15s",
+    machineGen: "AI Prize Machine", machineHelp: "Type a theme and Gemini stocks the machine — name, host and 10 prizes (kind, color, rarity, difficulty, one-liner) as JSON. Difficulty really changes the grab rate.",
+    themePh: "e.g. a tiny stationery shop in a winter seaside town", generate: "Build machine", generating: "Gemini is stocking the prizes…", defaultMachine: "Default machine",
+    recap: "AI Play Review", recapEmpty: "Spend all 10 coins and the Gemini host gives you a title, review, MVP prize and tips.", analyzing: "The host is rewatching your run…", rerecap: "Review again",
+    board: "Leaderboard (this browser)", boardEmpty: "No records yet. Be the first!",
+    gameOver: "Game over", saveScore: "Save score", namePh: "Name (10)", savedScore: "Saved to the leaderboard!",
+    rarity: { common: "Common", rare: "Rare", legendary: "Legendary" }, pts: "pts", diff: "Difficulty",
+    get: "GET!", miss: "So close!", slip: "It slipped!", lastCoin: "Last coin!", noCoin: "Out of coins",
+    foot: "Your API key and records are stored only in this browser (localStorage) and sent nowhere except the Google Gemini API.",
+    keyTitle: "Gemini API key", keyHelp: "Get a free key at Google AI Studio (aistudio.google.com) → Get API key. You can play the default machine without a key.",
+    model: "Model", cancel: "Cancel", save: "Save", saved: "Saved",
+    needKey: "Set your Gemini API key first (or try ?demo without a key)", fail: "Failed",
+    demoTag: "demo", aiTag: "AI", demoGen: "Demo: loaded a pre-generated AI machine", genDone: "Your new machine is ready!",
+    demoMode: "Demo mode — using pre-generated AI results, no API key needed",
+    lang: "English"
+  }
+};
