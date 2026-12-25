@@ -77,3 +77,10 @@ dialog label{display:block;margin:12px 0;font-weight:600;font-size:14px}dialog i
   .pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .r{grid-column:3;grid-row:2}.pad .d{grid-column:2;grid-row:3}
   .touch .tv{width:54px;height:54px;margin-bottom:10px}.touch .act{width:96px;height:96px;border-radius:50%;background:#ec4899;font-size:34px;box-shadow:0 6px 0 #9d174d}
   .brand small{display:none}footer{flex-direction:column}.top{padding:10px 12px}button.big{min-width:0}}
+/* 휴대폰 가로: 게임과 터치 버튼이 한 화면에 들어오게 */
+@media (orientation:landscape) and (max-height:500px) and (max-width:980px){
+  .top{position:static;padding:3px 10px}.brand small,.demobar{display:none}.tools button{padding:5px 10px}
+  .layout{padding:4px 8px}.stage{position:relative}.game{height:calc(100svh - 54px);min-height:0}
+  .overlay{padding:8px;gap:6px;overflow:auto;justify-content:safe center}
+  .bar{position:absolute;right:10px;top:10px;margin:0;z-index:3}.bar small,.bar #actBtn,.bar #viewBtn{display:none}
+}
